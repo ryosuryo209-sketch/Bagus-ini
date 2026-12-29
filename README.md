@@ -1,18 +1,25 @@
-# Tier Display (Fabric, Minecraft 26.1.2)
-
-## Build lewat GitHub
-1. Buat repository baru, upload semua isi folder ini (termasuk `.github`).
-2. Buka tab **Actions** > **Build mod** > tunggu centang hijau.
-3. Unduh **tierdisplay-jar** di bagian Artifacts, ekstrak.
-4. Taruh `.jar` di folder `mods` bersama Fabric API (Fabric Loader 0.19.3+, Java 25).
-
-## Command
-- `/tier set <player> <mode> <tier>`
-- `/tier self <mode> <tier>`
-- `/tier all <mode> <tier>` (semua selain kamu; `/tier set` lebih diprioritaskan)
-- `/tier remove self | all | player <nama>`
-- `/tier show <mode|auto>`
-- `/tier toggle`, `/tier list`, `/tier reload`
-
-Mode: mace, sword, axe, vanilla, pot, nethop, smp, uhc
-Tier: LT5 HT5 LT4 HT4 LT3 HT3 LT2 HT2 LT1 HT1
+name: Build mod
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Susun folder
+        run: |
+          mkdir -p src/main/java/id/tierdisplay/mixin src/main/resources
+          mv TierDisplay.java TierConfig.java TierFormat.java src/main/java/id/tierdisplay/
+          mv PlayerMixin.java PlayerTabOverlayMixin.java src/main/java/id/tierdisplay/mixin/
+          mv fabric.mod.json tierdisplay.mixins.json src/main/resources/
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.5.1
+      - run: gradle build --stacktrace
+      - uses: actions/upload-artifact@v5
+        with:
+          name: tierdisplay-jar
+          path: build/libs/*.jar
