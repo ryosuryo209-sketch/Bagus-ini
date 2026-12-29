@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "tierdisplay",
+  "version": "${version}",
+  "name": "Tier Display",
+  "description": "Tier custom (LT5-HT1) di samping nickname. Hanya terlihat di layarmu.",
+  "environment": "client",
+  "entrypoints": { "client": ["id.tierdisplay.TierDisplay"] },
+  "mixins": ["tierdisplay.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.1.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
