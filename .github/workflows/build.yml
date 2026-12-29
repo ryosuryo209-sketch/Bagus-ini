@@ -5,6 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Susun folder
+        run: |
+          mkdir -p src/main/java/id/tierdisplay/mixin src/main/resources
+          mv TierDisplay.java TierConfig.java TierFormat.java src/main/java/id/tierdisplay/
+          mv PlayerMixin.java PlayerTabOverlayMixin.java src/main/java/id/tierdisplay/mixin/
+          mv fabric.mod.json tierdisplay.mixins.json src/main/resources/
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
